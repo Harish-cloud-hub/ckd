@@ -1,0 +1,328 @@
+{
+  "selected_features": [
+    "bu",
+    "sc",
+    "hemo",
+    "htn",
+    "dm",
+    "al"
+  ],
+  "candidate_features": [
+    "age",
+    "bp",
+    "bu",
+    "sc",
+    "hemo",
+    "bgr",
+    "htn",
+    "dm",
+    "al"
+  ],
+  "selection_method": "Training-only 5-fold Stratified CV Random Forest Feature Importance + Subset CV F1",
+  "importance_threshold": 0.015,
+  "best_cv_subset": {
+    "k": 6,
+    "features": [
+      "hemo",
+      "sc",
+      "htn",
+      "al",
+      "dm",
+      "bu"
+    ],
+    "cv_accuracy_mean": 0.9906,
+    "cv_precision_mean": 0.9854,
+    "cv_recall_mean": 1.0,
+    "cv_f1_mean": 0.9926,
+    "cv_roc_auc_mean": 0.9998
+  },
+  "cv_subset_evaluations": [
+    {
+      "k": 4,
+      "features": [
+        "hemo",
+        "sc",
+        "htn",
+        "al"
+      ],
+      "cv_accuracy_mean": 0.975,
+      "cv_precision_mean": 0.9854,
+      "cv_recall_mean": 0.975,
+      "cv_f1_mean": 0.9798,
+      "cv_roc_auc_mean": 0.9939
+    },
+    {
+      "k": 5,
+      "features": [
+        "hemo",
+        "sc",
+        "htn",
+        "al",
+        "dm"
+      ],
+      "cv_accuracy_mean": 0.9875,
+      "cv_precision_mean": 0.9901,
+      "cv_recall_mean": 0.99,
+      "cv_f1_mean": 0.99,
+      "cv_roc_auc_mean": 0.9989
+    },
+    {
+      "k": 6,
+      "features": [
+        "hemo",
+        "sc",
+        "htn",
+        "al",
+        "dm",
+        "bu"
+      ],
+      "cv_accuracy_mean": 0.9906,
+      "cv_precision_mean": 0.9854,
+      "cv_recall_mean": 1.0,
+      "cv_f1_mean": 0.9926,
+      "cv_roc_auc_mean": 0.9998
+    },
+    {
+      "k": 7,
+      "features": [
+        "hemo",
+        "sc",
+        "htn",
+        "al",
+        "dm",
+        "bu",
+        "bgr"
+      ],
+      "cv_accuracy_mean": 0.9875,
+      "cv_precision_mean": 0.9807,
+      "cv_recall_mean": 1.0,
+      "cv_f1_mean": 0.9902,
+      "cv_roc_auc_mean": 0.999
+    },
+    {
+      "k": 8,
+      "features": [
+        "hemo",
+        "sc",
+        "htn",
+        "al",
+        "dm",
+        "bu",
+        "bgr",
+        "age"
+      ],
+      "cv_accuracy_mean": 0.9844,
+      "cv_precision_mean": 0.9807,
+      "cv_recall_mean": 0.995,
+      "cv_f1_mean": 0.9877,
+      "cv_roc_auc_mean": 0.9988
+    },
+    {
+      "k": 9,
+      "features": [
+        "hemo",
+        "sc",
+        "htn",
+        "al",
+        "dm",
+        "bu",
+        "bgr",
+        "age",
+        "bp"
+      ],
+      "cv_accuracy_mean": 0.9844,
+      "cv_precision_mean": 0.9807,
+      "cv_recall_mean": 0.995,
+      "cv_f1_mean": 0.9877,
+      "cv_roc_auc_mean": 0.9998
+    }
+  ],
+  "exploratory_importances": [
+    {
+      "feature": "hemo",
+      "label": "Hemoglobin",
+      "unit": "g/dL",
+      "mean_cv_importance": 0.36762707409764916,
+      "std_cv_importance": 0.01319857295792298,
+      "rank": 1,
+      "selected": true
+    },
+    {
+      "feature": "sc",
+      "label": "Serum Creatinine",
+      "unit": "mg/dL",
+      "mean_cv_importance": 0.1939945549914718,
+      "std_cv_importance": 0.008631166900021827,
+      "rank": 2,
+      "selected": true
+    },
+    {
+      "feature": "htn",
+      "label": "Hypertension",
+      "unit": "Yes / No",
+      "mean_cv_importance": 0.12374806188241146,
+      "std_cv_importance": 0.009799823585908463,
+      "rank": 3,
+      "selected": true
+    },
+    {
+      "feature": "al",
+      "label": "Albumin Category",
+      "unit": "0-5 scale",
+      "mean_cv_importance": 0.117133744064714,
+      "std_cv_importance": 0.013715391237888418,
+      "rank": 4,
+      "selected": true
+    },
+    {
+      "feature": "dm",
+      "label": "Diabetes Mellitus",
+      "unit": "Yes / No",
+      "mean_cv_importance": 0.08287140710102003,
+      "std_cv_importance": 0.005236026784364505,
+      "rank": 5,
+      "selected": true
+    },
+    {
+      "feature": "bu",
+      "label": "Blood Urea",
+      "unit": "mg/dL",
+      "mean_cv_importance": 0.04611207896308091,
+      "std_cv_importance": 0.01370415427368137,
+      "rank": 6,
+      "selected": true
+    },
+    {
+      "feature": "bgr",
+      "label": "Blood Glucose Random",
+      "unit": "mg/dL",
+      "mean_cv_importance": 0.030451374264942377,
+      "std_cv_importance": 0.008266691665598423,
+      "rank": 7,
+      "selected": false
+    },
+    {
+      "feature": "age",
+      "label": "Age",
+      "unit": "years",
+      "mean_cv_importance": 0.01990855381042985,
+      "std_cv_importance": 0.003400740236622241,
+      "rank": 8,
+      "selected": false
+    },
+    {
+      "feature": "bp",
+      "label": "Blood Pressure",
+      "unit": "mmHg",
+      "mean_cv_importance": 0.018153150824280515,
+      "std_cv_importance": 0.0027289739609650684,
+      "rank": 9,
+      "selected": false
+    }
+  ],
+  "selection_rationale": "Evaluated all 9 candidate features strictly on the stratified training split using 5-fold Stratified Cross-Validation with a class-balanced Random Forest exploratory classifier (no test data used). Top-6 ranked features achieved the highest CV F1-score (0.9926) and CV ROC-AUC (0.9998); features meeting the >= 0.015 mean importance threshold were retained (6 features).",
+  "feature_metadata": {
+    "bu": {
+      "name": "bu",
+      "label": "Blood Urea",
+      "unit": "mg/dL",
+      "input_type": "number",
+      "step": "0.1",
+      "min": 1,
+      "max": 500,
+      "placeholder": "e.g. 36",
+      "description": "Blood urea nitrogen / blood urea in mg/dL (1 - 500)."
+    },
+    "sc": {
+      "name": "sc",
+      "label": "Serum Creatinine",
+      "unit": "mg/dL",
+      "input_type": "number",
+      "step": "0.01",
+      "min": 0.1,
+      "max": 80,
+      "placeholder": "e.g. 1.2",
+      "description": "Serum creatinine level in mg/dL (0.1 - 80)."
+    },
+    "hemo": {
+      "name": "hemo",
+      "label": "Hemoglobin",
+      "unit": "g/dL",
+      "input_type": "number",
+      "step": "0.1",
+      "min": 2.0,
+      "max": 25.0,
+      "placeholder": "e.g. 15.4",
+      "description": "Hemoglobin concentration in g/dL (2.0 - 25.0)."
+    },
+    "htn": {
+      "name": "htn",
+      "label": "Hypertension",
+      "unit": "Yes / No",
+      "input_type": "select",
+      "options": [
+        {
+          "value": "no",
+          "label": "No"
+        },
+        {
+          "value": "yes",
+          "label": "Yes"
+        }
+      ],
+      "description": "History of hypertension (yes or no)."
+    },
+    "dm": {
+      "name": "dm",
+      "label": "Diabetes Mellitus",
+      "unit": "Yes / No",
+      "input_type": "select",
+      "options": [
+        {
+          "value": "no",
+          "label": "No"
+        },
+        {
+          "value": "yes",
+          "label": "Yes"
+        }
+      ],
+      "description": "History of diabetes mellitus (yes or no)."
+    },
+    "al": {
+      "name": "al",
+      "label": "Albumin Category",
+      "unit": "0-5 scale",
+      "input_type": "select",
+      "min": 0,
+      "max": 5,
+      "options": [
+        {
+          "value": "0",
+          "label": "0 (None / Trace)"
+        },
+        {
+          "value": "1",
+          "label": "1 (Mild)"
+        },
+        {
+          "value": "2",
+          "label": "2 (Moderate)"
+        },
+        {
+          "value": "3",
+          "label": "3 (Elevated)"
+        },
+        {
+          "value": "4",
+          "label": "4 (High)"
+        },
+        {
+          "value": "5",
+          "label": "5 (Very High)"
+        }
+      ],
+      "description": "Urine dipstick albumin category (ordinal 0 to 5; not quantitative uACR)."
+    }
+  }
+}

@@ -1,0 +1,350 @@
+/* RENALAI - Biomedical Navy, White & Teal Theme */
+
+:root {
+  --navy-950: #071930;
+  --navy-900: #0b2545;
+  --navy-800: #13315c;
+  --navy-700: #1d4477;
+  --teal-600: #0d9488;
+  --teal-500: #14b8a6;
+  --teal-100: #ccfbf1;
+  --teal-50: #f0fdfa;
+  --surface-bg: #f4f8fb;
+  --surface-card: #ffffff;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --border-subtle: #e2e8f0;
+  --danger-600: #dc2626;
+  --danger-50: #fef2f2;
+  --success-600: #059669;
+  --success-50: #ecfdf5;
+  --warning-700: #b45309;
+  --warning-50: #fffbeb;
+  --shadow-sm: 0 1px 3px rgba(11, 37, 69, 0.06), 0 1px 2px rgba(11, 37, 69, 0.04);
+  --shadow-md: 0 10px 25px -5px rgba(11, 37, 69, 0.08), 0 4px 10px -6px rgba(11, 37, 69, 0.04);
+  --radius-lg: 16px;
+  --radius-md: 12px;
+}
+
+body {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--surface-bg);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6, .navbar-brand {
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  letter-spacing: -0.015em;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+/* Navbar */
+.renal-navbar {
+  background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 60%, var(--navy-800) 100%);
+  box-shadow: 0 4px 18px rgba(7, 25, 48, 0.18);
+  padding-top: 0.7rem;
+  padding-bottom: 0.7rem;
+}
+
+.renal-brand-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--teal-500), var(--teal-600));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 1.2rem;
+  box-shadow: 0 4px 12px rgba(20, 184, 166, 0.35);
+}
+
+.renal-brand-text {
+  line-height: 1.1;
+}
+
+.renal-brand-name {
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: #ffffff;
+  letter-spacing: 0.03em;
+}
+
+.renal-brand-tagline {
+  font-size: 0.7rem;
+  color: #99f6e4;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.renal-navbar .nav-link {
+  color: rgba(255, 255, 255, 0.84);
+  font-weight: 500;
+  font-size: 0.93rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.renal-navbar .nav-link:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.09);
+}
+
+.renal-navbar .nav-link.active {
+  color: #ffffff;
+  background: rgba(20, 184, 166, 0.22);
+  border: 1px solid rgba(20, 184, 166, 0.45);
+}
+
+/* Hero Banner */
+.hero-section {
+  background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 55%, #0f3b5c 100%);
+  color: #ffffff;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 4px solid var(--teal-500);
+}
+
+.hero-section::after {
+  content: "";
+  position: absolute;
+  top: -120px;
+  right: -120px;
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle, rgba(20, 184, 166, 0.2) 0%, rgba(20, 184, 166, 0) 70%);
+  pointer-events: none;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: rgba(20, 184, 166, 0.16);
+  border: 1px solid rgba(94, 234, 212, 0.35);
+  color: #99f6e4;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.btn-teal {
+  background-color: var(--teal-600);
+  border-color: var(--teal-600);
+  color: #ffffff;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn-teal:hover, .btn-teal:focus {
+  background-color: #0f766e;
+  border-color: #0f766e;
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(13, 148, 136, 0.28);
+}
+
+.btn-navy {
+  background-color: var(--navy-900);
+  border-color: var(--navy-900);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.btn-navy:hover, .btn-navy:focus {
+  background-color: var(--navy-800);
+  border-color: var(--navy-800);
+  color: #ffffff;
+}
+
+/* Cards & Metrics */
+.medical-card {
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.medical-card-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.kpi-card {
+  position: relative;
+  overflow: hidden;
+  border-top: 3px solid var(--teal-600);
+}
+
+.kpi-card.kpi-navy {
+  border-top-color: var(--navy-900);
+}
+
+.kpi-card.kpi-danger {
+  border-top-color: var(--danger-600);
+}
+
+.kpi-card.kpi-success {
+  border-top-color: var(--success-600);
+}
+
+.kpi-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+}
+
+.kpi-icon-teal {
+  background-color: var(--teal-50);
+  color: var(--teal-600);
+}
+
+.kpi-icon-navy {
+  background-color: #eef2f8;
+  color: var(--navy-900);
+}
+
+.kpi-icon-danger {
+  background-color: var(--danger-50);
+  color: var(--danger-600);
+}
+
+.kpi-icon-success {
+  background-color: var(--success-50);
+  color: var(--success-600);
+}
+
+.kpi-value {
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: var(--navy-900);
+  line-height: 1.2;
+}
+
+.metric-pill {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
+  background-color: #eef2f8;
+  color: var(--navy-900);
+}
+
+/* Section Headers */
+.page-header {
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 1.75rem 0;
+}
+
+.section-eyebrow {
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--teal-600);
+}
+
+/* Prediction Form & Result */
+.input-group-unit {
+  background-color: #f1f5f9;
+  color: var(--navy-800);
+  font-weight: 600;
+  font-size: 0.85rem;
+  border-color: #cbd5e1;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--teal-500);
+  box-shadow: 0 0 0 0.2rem rgba(20, 184, 166, 0.2);
+}
+
+.result-banner-ckd {
+  background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+  border: 1px solid #fecaca;
+  border-left: 6px solid var(--danger-600);
+}
+
+.result-banner-nonckd {
+  background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+  border: 1px solid #a7f3d0;
+  border-left: 6px solid var(--success-600);
+}
+
+.disclaimer-box {
+  background-color: var(--warning-50);
+  border: 1px solid #fde68a;
+  border-left: 4px solid #d97706;
+  color: #78350f;
+  border-radius: var(--radius-md);
+}
+
+/* Tables & Charts */
+.chart-container {
+  position: relative;
+  height: 300px;
+  width: 100%;
+}
+
+.table-renal thead th {
+  background-color: #f8fafc;
+  color: var(--navy-900);
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 2px solid var(--border-subtle);
+}
+
+.cm-cell {
+  border-radius: 10px;
+  padding: 1rem;
+  text-align: center;
+}
+
+/* Footer */
+.renal-footer {
+  background-color: var(--navy-950);
+  color: rgba(255, 255, 255, 0.78);
+  margin-top: auto;
+}
+
+/* Subtle entrance animation */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  animation: fadeSlideUp 0.35s ease-out forwards;
+}
+
+@media (max-width: 767.98px) {
+  .kpi-value {
+    font-size: 1.5rem;
+  }
+  .chart-container {
+    height: 250px;
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "model_name": "Random Forest Classifier",
+  "algorithm": "RandomForestClassifier (n_estimators=200, class_weight='balanced')",
+  "trained_at_utc": "2026-12-17T05:02:40.698004+00:00",
+  "random_state": 42,
+  "test_size_ratio": 0.2,
+  "train_samples": 320,
+  "test_samples": 80,
+  "selected_features": [
+    "bu",
+    "sc",
+    "hemo",
+    "htn",
+    "dm",
+    "al"
+  ],
+  "selected_features_count": 6,
+  "test_metrics": {
+    "accuracy": 0.975,
+    "precision": 0.98,
+    "recall": 0.98,
+    "f1_score": 0.98,
+    "roc_auc": 0.998
+  },
+  "cv_metrics": {
+    "n_splits": 5,
+    "accuracy_mean": 0.9938,
+    "accuracy_std": 0.0086,
+    "precision_mean": 0.9902,
+    "precision_std": 0.0134,
+    "recall_mean": 1.0,
+    "recall_std": 0.0,
+    "f1_mean": 0.9951,
+    "f1_std": 0.0068,
+    "roc_auc_mean": 0.9994,
+    "roc_auc_std": 0.0009
+  },
+  "confusion_matrix": {
+    "labels": [
+      "Non-CKD",
+      "CKD"
+    ],
+    "matrix": [
+      [
+        29,
+        1
+      ],
+      [
+        1,
+        49
+      ]
+    ],
+    "tn": 29,
+    "fp": 1,
+    "fn": 1,
+    "tp": 49
+  },
+  "classification_report_text": "              precision    recall  f1-score   support\n\n     Non-CKD     0.9667    0.9667    0.9667        30\n         CKD     0.9800    0.9800    0.9800        50\n\n    accuracy                         0.9750        80\n   macro avg     0.9733    0.9733    0.9733        80\nweighted avg     0.9750    0.9750    0.9750        80\n",
+  "classification_report": {
+    "Non-CKD": {
+      "precision": 0.9666666666666667,
+      "recall": 0.9666666666666667,
+      "f1-score": 0.9666666666666667,
+      "support": 30.0
+    },
+    "CKD": {
+      "precision": 0.98,
+      "recall": 0.98,
+      "f1-score": 0.98,
+      "support": 50.0
+    },
+    "accuracy": 0.975,
+    "macro avg": {
+      "precision": 0.9733333333333334,
+      "recall": 0.9733333333333334,
+      "f1-score": 0.9733333333333334,
+      "support": 80.0
+    },
+    "weighted avg": {
+      "precision": 0.975,
+      "recall": 0.975,
+      "f1-score": 0.975,
+      "support": 80.0
+    }
+  },
+  "feature_importances": [
+    {
+      "feature": "hemo",
+      "label": "Hemoglobin",
+      "unit": "g/dL",
+      "importance": 0.390077
+    },
+    {
+      "feature": "sc",
+      "label": "Serum Creatinine",
+      "unit": "mg/dL",
+      "importance": 0.213695
+    },
+    {
+      "feature": "htn",
+      "label": "Hypertension",
+      "unit": "Yes / No",
+      "importance": 0.147693
+    },
+    {
+      "feature": "al",
+      "label": "Albumin Category",
+      "unit": "0-5 scale",
+      "importance": 0.112788
+    },
+    {
+      "feature": "dm",
+      "label": "Diabetes Mellitus",
+      "unit": "Yes / No",
+      "importance": 0.079839
+    },
+    {
+      "feature": "bu",
+      "label": "Blood Urea",
+      "unit": "mg/dL",
+      "importance": 0.055909
+    }
+  ],
+  "selection_rationale": "Evaluated all 9 candidate features strictly on the stratified training split using 5-fold Stratified Cross-Validation with a class-balanced Random Forest exploratory classifier (no test data used). Top-6 ranked features achieved the highest CV F1-score (0.9926) and CV ROC-AUC (0.9998); features meeting the >= 0.015 mean importance threshold were retained (6 features).",
+  "probability_disclaimer": "Model probability estimates reflect Random Forest tree-vote proportions on this 400-record dataset and are not clinically calibrated or validated risk scores.",
+  "medical_disclaimer": "This application is an academic AI/ML project. Its prediction is not a medical diagnosis. Consult a qualified healthcare professional for medical evaluation."
+}

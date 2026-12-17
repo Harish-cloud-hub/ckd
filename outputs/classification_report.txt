@@ -1,0 +1,82 @@
+RENALAI - Random Forest Classifier Evaluation Report
+=RENALAI - Random Forest Classifier Evaluation Report
+=RENALAI - Random Forest Classifier Evaluation Report
+=RENALAI - Random Forest Classifier Evaluation Report
+=RENALAI - Random Forest Classifier Evaluation Report
+=RENALAI - Random Forest Classifier Evaluation Report
+=RENALAI - Random Forest Classifier Evaluation Report
+=RENALAI - Random Forest Classifier Evaluation Report
+=RENALAI - Random Forest Classifier Evaluation Report
+=RENALAI - Random Forest Classifier Evaluation Report
+=RENALAI - Random Forest Classifier Evaluation Report
+=RENALAI - Random Forest Classifier Evaluation Report
+=RENALAI - Random Forest Classifier Evaluation Report
+=RENALAI - Random Forest Classifier Evaluation Report
+=RENALAI - Random Forest Classifier Evaluation Report
+=RENALAI - Random Forest Classifier Evaluation Report
+=RENALAI - Random Forest Classifier Evaluation Report
+=RENALAI - Random Forest Classifier Evaluation Report
+=RENALAI - Random Forest Classifier Evaluation Report
+=RENALAI - Random Forest Classifier Evaluation Report
+=RENALAI - Random Forest Classifier Evaluation Report
+=RENALAI - Random Forest Classifier Evaluation Report
+=RENALAI - Random Forest Classifier Evaluation Report
+=RENALAI - Random Forest Classifier Evaluation Report
+=RENALAI - Random Forest Classifier Evaluation Report
+=RENALAI - Random Forest Classifier Evaluation Report
+=RENALAI - Random Forest Classifier Evaluation Report
+=RENALAI - Random Forest Classifier Evaluation Report
+=RENALAI - Random Forest Classifier Evaluation Report
+=RENALAI - Random Forest Classifier Evaluation Report
+=RENALAI - Random Forest Classifier Evaluation Report
+=RENALAI - Random Forest Classifier Evaluation Report
+=RENALAI - Random Forest Classifier Evaluation Report
+=RENALAI - Random Forest Classifier Evaluation Report
+=RENALAI - Random Forest Classifier Evaluation Report
+=RENALAI - Random Forest Classifier Evaluation Report
+=RENALAI - Random Forest Classifier Evaluation Report
+=RENALAI - Random Forest Classifier Evaluation Report
+=RENALAI - Random Forest Classifier Evaluation Report
+=RENALAI - Random Forest Classifier Evaluation Report
+=RENALAI - Random Forest Classifier Evaluation Report
+=RENALAI - Random Forest Classifier Evaluation Report
+=RENALAI - Random Forest Classifier Evaluation Report
+=RENALAI - Random Forest Classifier Evaluation Report
+=RENALAI - Random Forest Classifier Evaluation Report
+=RENALAI - Random Forest Classifier Evaluation Report
+=RENALAI - Random Forest Classifier Evaluation Report
+=RENALAI - Random Forest Classifier Evaluation Report
+=RENALAI - Random Forest Classifier Evaluation Report
+=RENALAI - Random Forest Classifier Evaluation Report
+=RENALAI - Random Forest Classifier Evaluation Report
+=RENALAI - Random Forest Classifier Evaluation Report
+=RENALAI - Random Forest Classifier Evaluation Report
+=RENALAI - Random Forest Classifier Evaluation Report
+=RENALAI - Random Forest Classifier Evaluation Report
+=RENALAI - Random Forest Classifier Evaluation Report
+=
+Generated (UTC): 2026-12-17 05:02:40 UTC
+Train Samples: 320 | Test Samples: 80 (Stratified Split, test_size=0.2, random_state=42)
+Selected Features (6): bu, sc, hemo, htn, dm, al
+
+Held-Out Test Classification Report:
+              precision    recall  f1-score   support
+
+     Non-CKD     0.9667    0.9667    0.9667        30
+         CKD     0.9800    0.9800    0.9800        50
+
+    accuracy                         0.9750        80
+   macro avg     0.9733    0.9733    0.9733        80
+weighted avg     0.9750    0.9750    0.9750        80
+
+Confusion Matrix (rows=Actual [Non-CKD, CKD], cols=Predicted [Non-CKD, CKD]):
+[[29, 1], [1, 49]]
+
+ROC-AUC (Test): 0.9980
+5-Fold Training CV F1 (Mean +/- Std): 0.9951 +/- 0.0068
+
+Feature Selection Rationale:
+Evaluated all 9 candidate features strictly on the stratified training split using 5-fold Stratified Cross-Validation with a class-balanced Random Forest exploratory classifier (no test data used). Top-6 ranked features achieved the highest CV F1-score (0.9926) and CV ROC-AUC (0.9998); features meeting the >= 0.015 mean importance threshold were retained (6 features).
+
+Note: Model probability estimates reflect Random Forest tree-vote proportions on this 400-record dataset and are not clinically calibrated or validated risk scores.
+Disclaimer: This application is an academic AI/ML project. Its prediction is not a medical diagnosis. Consult a qualified healthcare professional for medical evaluation.

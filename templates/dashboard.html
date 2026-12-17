@@ -1,0 +1,193 @@
+{% extends "base.html" %}
+{% block title %}Dashboard – {{ app_name }}{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div class="container">
+    <span class="section-eyebrow">Live Dataset &amp; Model Analytics</span>
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-1">
+      <h1 class="h2 fw-bold mb-0">Biomedical Analytics Dashboard</h1>
+      <a href="{{ url_for('predict_page') }}" class="btn btn-teal">
+        <i class="bi bi-clipboard2-pulse me-1"></i>New CKD Prediction
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="py-4 fade-in-up">
+  <div class="container">
+    {% if dataset_summary and metrics %}
+    <!-- KPI Cards -->
+    <div class="row g-3 mb-4">
+      <div class="col-sm-6 col-xl-3">
+        <div class="medical-card kpi-card kpi-navy p-4 h-100">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <div class="small text-muted fw-semibold">Total Dataset Records</div>
+              <div class="kpi-value mt-1">{{ dataset_summary.total_records }}</div>
+              <div class="small text-muted mt-1">{{ dataset_summary.total_attributes }} attributes + target</div>
+            </div>
+            <span class="kpi-icon kpi-icon-navy"><i class="bi bi-database"></i></span>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-xl-3">
+        <div class="medical-card kpi-card kpi-danger p-4 h-100">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <div class="small text-muted fw-semibold">CKD Records</div>
+              <div class="kpi-value mt-1">{{ dataset_summary.ckd_records }}</div>
+              <div class="small text-muted mt-1">{{ dataset_summary.ckd_percentage }}% of dataset</div>
+            </div>
+            <span class="kpi-icon kpi-icon-danger"><i class="bi bi-exclamation-circle"></i></span>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-xl-3">
+        <div class="medical-card kpi-card kpi-success p-4 h-100">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <div class="small text-muted fw-semibold">Non-CKD Records</div>
+              <div class="kpi-value mt-1">{{ dataset_summary.notckd_records }}</div>
+              <div class="small text-muted mt-1">{{ dataset_summary.notckd_percentage }}% of dataset</div>
+            </div>
+            <span class="kpi-icon kpi-icon-success"><i class="bi bi-check-circle"></i></span>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-xl-3">
+        <div class="medical-card kpi-card p-4 h-100">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <div class="small text-muted fw-semibold">Selected Model</div>
+              <div class="fs-5 fw-bold mt-1 text-navy-900">{{ metrics.model_name }}</div>
+              <div class="small text-muted mt-1">{{ metrics.selected_features_count }} CV-selected features</div>
+            </div>
+            <span class="kpi-icon kpi-icon-teal"><i class="bi bi-cpu"></i></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Model Evaluation Metric Strip -->
+    <div class="medical-card p-4 mb-4">
+      <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+        <div>
+          <h5 class="fw-bold mb-0">Held-Out Test Evaluation Metrics</h5>
+          <small class="text-muted">Computed on {{ metrics.test_samples }} stratified test samples (random_state={{ metrics.random_state }})</small>
+        </div>
+        <a href="{{ url_for('performance_page') }}" class="btn btn-sm btn-outline-secondary">
+          Full Evaluation Report <i class="bi bi-arrow-right ms-1"></i>
+        </a>
+      </div>
+      <div class="row g-3 text-center">
+        <div class="col-6 col-md">
+          <div class="p-3 rounded-3 bg-light">
+            <div class="small text-muted">Accuracy</div>
+            <div class="fs-4 fw-bold text-navy-900">{{ "%.2f"|format(metrics.test_metrics.accuracy * 100) }}%</div>
+          </div>
+        </div>
+        <div class="col-6 col-md">
+          <div class="p-3 rounded-3 bg-light">
+            <div class="small text-muted">Precision</div>
+            <div class="fs-4 fw-bold text-navy-900">{{ "%.2f"|format(metrics.test_metrics.precision * 100) }}%</div>
+          </div>
+        </div>
+        <div class="col-6 col-md">
+          <div class="p-3 rounded-3 bg-light">
+            <div class="small text-muted">Recall</div>
+            <div class="fs-4 fw-bold text-navy-900">{{ "%.2f"|format(metrics.test_metrics.recall * 100) }}%</div>
+          </div>
+        </div>
+        <div class="col-6 col-md">
+          <div class="p-3 rounded-3 bg-light">
+            <div class="small text-muted">F1-Score</div>
+            <div class="fs-4 fw-bold" style="color: #0d9488;">{{ "%.2f"|format(metrics.test_metrics.f1_score * 100) }}%</div>
+          </div>
+        </div>
+        <div class="col-12 col-md">
+          <div class="p-3 rounded-3 bg-light">
+            <div class="small text-muted">ROC-AUC</div>
+            <div class="fs-4 fw-bold" style="color: #0d9488;">{{ "%.4f"|format(metrics.test_metrics.roc_auc) }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chart.js Visualizations -->
+    <div class="row g-4 mb-4">
+      <div class="col-lg-4">
+        <div class="medical-card p-4 h-100">
+          <h5 class="fw-bold mb-1">CKD vs Non-CKD Distribution</h5>
+          <p class="small text-muted mb-3">Actual target class counts in the UCI dataset</p>
+          <div class="chart-container">
+            <canvas id="classDistributionChart"></canvas>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4">
+        <div class="medical-card p-4 h-100">
+          <h5 class="fw-bold mb-1">Feature Importance</h5>
+          <p class="small text-muted mb-3">Random Forest Gini importance across selected features</p>
+          <div class="chart-container">
+            <canvas id="featureImportanceChart"></canvas>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4">
+        <div class="medical-card p-4 h-100">
+          <h5 class="fw-bold mb-1">Model Evaluation Summary</h5>
+          <p class="small text-muted mb-3">Held-out test classification metrics (%)</p>
+          <div class="chart-container">
+            <canvas id="evaluationSummaryChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dataset Missing-Value Report -->
+    <div class="medical-card p-4">
+      <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+        <div>
+          <h5 class="fw-bold mb-0">Dataset Information &amp; Missing-Value Report</h5>
+          <small class="text-muted">
+            Parser: <code>{{ dataset_summary.parser_used }}</code> &bull;
+            Total Missing Cells: <strong>{{ dataset_summary.missing_values_total }}</strong> &bull;
+            Complete Records (no missing fields): <strong>{{ dataset_summary.complete_records }}</strong> / {{ dataset_summary.total_records }}
+          </small>
+        </div>
+        <span class="badge bg-info-subtle text-dark border">Original ARFF Preserved</span>
+      </div>
+      <div class="table-responsive" style="max-height: 360px;">
+        <table class="table table-sm table-hover align-middle table-renal mb-0">
+          <thead class="sticky-top">
+            <tr>
+              <th>Column</th>
+              <th>Attribute Name</th>
+              <th>Type</th>
+              <th class="text-end">Non-Missing</th>
+              <th class="text-end">Missing</th>
+              <th class="text-end">Missing %</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in dataset_summary.missing_report %}
+            <tr>
+              <td><code>{{ row.column }}</code></td>
+              <td>{{ row.label }}</td>
+              <td class="text-muted small">{{ row.dtype }}</td>
+              <td class="text-end">{{ row.non_missing_count }}</td>
+              <td class="text-end fw-semibold {% if row.missing_count > 0 %}text-warning-emphasis{% else %}text-success{% endif %}">
+                {{ row.missing_count }}
+              </td>
+              <td class="text-end">{{ "%.2f"|format(row.missing_pct) }}%</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+{% block title %}{{ app_name }} – {{ app_tagline }}{% endblock %}
+
+{% block content %}
+<section class="hero-section py-5">
+  <div class="container py-lg-4">
+    <div class="row align-items-center gy-4">
+      <div class="col-lg-7">
+        <span class="hero-badge mb-3">
+          <i class="bi bi-shield-check"></i>
+          UCI Chronic Kidney Disease ML Pipeline
+        </span>
+        <h1 class="display-5 fw-bold mb-3">
+          {{ app_name }}: Intelligent Kidney Health Prediction
+        </h1>
+        <p class="lead text-white-75 mb-4" style="color: rgba(255,255,255,0.85);">
+          An academic biomedical machine learning web platform built on the official 400-record
+          UCI Chronic Kidney Disease dataset using leak-free preprocessing, training-only
+          cross-validated feature selection, and a class-balanced Random Forest Classifier.
+        </p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="{{ url_for('predict_page') }}" class="btn btn-teal btn-lg px-4">
+            <i class="bi bi-clipboard2-pulse me-2"></i>Launch CKD Prediction
+          </a>
+          <a href="{{ url_for('dashboard') }}" class="btn btn-outline-light btn-lg px-4">
+            <i class="bi bi-speedometer2 me-2"></i>View Live Dashboard
+          </a>
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="card bg-white text-dark border-0 shadow-lg rounded-4 p-4">
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <span class="section-eyebrow">Verified Model Snapshot</span>
+            <span class="badge bg-success-subtle text-success border border-success-subtle">
+              Binary: CKD / Non-CKD
+            </span>
+          </div>
+          {% if metrics and dataset_summary %}
+          <div class="row g-3">
+            <div class="col-6">
+              <div class="p-3 rounded-3 bg-light">
+                <div class="small text-muted">Dataset Records</div>
+                <div class="fs-3 fw-bold text-navy-900">{{ dataset_summary.total_records }}</div>
+                <div class="small text-muted">{{ dataset_summary.ckd_records }} CKD / {{ dataset_summary.notckd_records }} Non-CKD</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="p-3 rounded-3 bg-light">
+                <div class="small text-muted">Selected Features</div>
+                <div class="fs-3 fw-bold text-navy-900">{{ metrics.selected_features_count }}</div>
+                <div class="small text-muted">From 9 clinical candidates</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="p-3 rounded-3" style="background-color: #f0fdfa;">
+                <div class="small text-muted">Test Accuracy</div>
+                <div class="fs-3 fw-bold" style="color: #0d9488;">{{ "%.2f"|format(metrics.test_metrics.accuracy * 100) }}%</div>
+                <div class="small text-muted">{{ metrics.test_samples }} held-out samples</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="p-3 rounded-3" style="background-color: #f0fdfa;">
+                <div class="small text-muted">Test F1-Score</div>
+                <div class="fs-3 fw-bold" style="color: #0d9488;">{{ "%.2f"|format(metrics.test_metrics.f1_score * 100) }}%</div>
+                <div class="small text-muted">ROC-AUC: {{ "%.4f"|format(metrics.test_metrics.roc_auc) }}</div>
+              </div>
+            </div>
+          </div>
+          {% else %}
+          <p class="text-muted mb-0">Train the ML pipeline to display live dataset and model metrics.</p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-eyebrow">End-to-End Architecture</span>
+      <h2 class="fw-bold mt-1">Clinically Grounded, Leak-Free ML Workflow</h2>
+      <p class="text-muted mx-auto" style="max-width: 680px;">
+        Every dataset transformation, imputation step, and feature selection decision is strictly isolated
+        inside the training split to prevent data leakage and preserve evaluation integrity.
+      </p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3">
+        <div class="medical-card medical-card-hover p-4 h-100">
+          <div class="kpi-icon kpi-icon-navy mb-3">
+            <i class="bi bi-file-earmark-medical"></i>
+          </div>
+          <h5 class="fw-bold">1. Authentic ARFF Cleaning</h5>
+          <p class="text-muted small mb-0">
+            Parses the raw UCI ARFF dataset without fabricating values, strips whitespace, decodes bytes,
+            handles <code>?</code> tokens, and outputs a verified missing-value report.
+          </p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="medical-card medical-card-hover p-4 h-100">
+          <div class="kpi-icon kpi-icon-teal mb-3">
+            <i class="bi bi-funnel"></i>
+          </div>
+          <h5 class="fw-bold">2. Training-Only Selection</h5>
+          <p class="text-muted small mb-0">
+            Evaluates 9 candidate features via 5-fold Stratified Cross-Validation Random Forest importance
+            solely on the training fold—never using the test set.
+          </p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="medical-card medical-card-hover p-4 h-100">
+          <div class="kpi-icon kpi-icon-navy mb-3">
+            <i class="bi bi-diagram-3"></i>
+          </div>
+          <h5 class="fw-bold">3. Balanced Random Forest</h5>
+          <p class="text-muted small mb-0">
+            Combines median numeric imputation, mode categorical imputation, one-hot encoding, and
+            <code>class_weight='balanced'</code> inside one atomic Scikit-learn Pipeline.
+          </p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="medical-card medical-card-hover p-4 h-100">
+          <div class="kpi-icon kpi-icon-teal mb-3">
+            <i class="bi bi-activity"></i>
+          </div>
+          <h5 class="fw-bold">4. Validated Predictions</h5>
+          <p class="text-muted small mb-0">
+            Dynamically builds the prediction form from saved selected features, enforces clinical range
+            validation, and returns transparent model probabilities with disclaimers.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="disclaimer-box p-3 p-md-4 mt-5 d-flex align-items-start gap-3">
+      <i class="bi bi-info-circle-fill fs-4 mt-1"></i>
+      <div>
+        <h6 class="fw-bold mb-1">Academic &amp; Clinical Boundaries</h6>
+        <p class="mb-1 small">{{ medical_disclaimer }}</p>
+        <p class="mb-0 small">
+          The UCI Chronic Kidney Disease dataset does not contain eGFR, quantitative uACR, or validated CKD stage labels.
+          Therefore, RENALAI predicts binary outcomes (<strong>CKD</strong> / <strong>Non-CKD</strong>) only and treats
+          <code>al</code> strictly as <strong>Albumin Category (0–5)</strong>.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,26 @@
+column,label,dtype,non_missing_count,missing_count,missing_pct
+rbc,RBC,object,248,152,38.0
+rbcc,RBCC,float64,269,131,32.75
+wbcc,WBCC,float64,294,106,26.5
+pot,POT,float64,312,88,22.0
+sod,SOD,float64,313,87,21.75
+pcv,PCV,float64,329,71,17.75
+pc,PC,object,335,65,16.25
+hemo,Hemoglobin,float64,348,52,13.0
+su,SU,float64,351,49,12.25
+sg,SG,float64,353,47,11.75
+al,Albumin Category,float64,354,46,11.5
+bgr,Blood Glucose Random,float64,356,44,11.0
+bu,Blood Urea,float64,381,19,4.75
+sc,Serum Creatinine,float64,383,17,4.25
+bp,Blood Pressure,float64,388,12,3.0
+age,Age,float64,391,9,2.25
+ba,BA,object,396,4,1.0
+pcc,PCC,object,396,4,1.0
+cad,CAD,object,398,2,0.5
+dm,Diabetes Mellitus,object,398,2,0.5
+htn,Hypertension,object,398,2,0.5
+ane,ANE,object,399,1,0.25
+appet,APPET,object,399,1,0.25
+pe,PE,object,399,1,0.25
+class,CLASS,object,400,0,0.0

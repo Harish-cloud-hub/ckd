@@ -1,0 +1,188 @@
+{% extends "base.html" %}
+{% block title %}Model Performance – {{ app_name }}{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div class="container">
+    <span class="section-eyebrow">Validation &amp; Leak-Free Evaluation</span>
+    <h1 class="h2 fw-bold mt-1 mb-0">Model Performance &amp; Feature Selection</h1>
+  </div>
+</section>
+
+<section class="py-4 fade-in-up">
+  <div class="container">
+    {% if metrics and selected_cfg %}
+    <!-- Metrics Cards -->
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-lg">
+        <div class="medical-card kpi-card p-3 text-center h-100">
+          <div class="small text-muted">Test Accuracy</div>
+          <div class="fs-3 fw-bold text-navy-900">{{ "%.2f"|format(metrics.test_metrics.accuracy * 100) }}%</div>
+        </div>
+      </div>
+      <div class="col-6 col-lg">
+        <div class="medical-card kpi-card p-3 text-center h-100">
+          <div class="small text-muted">Precision (CKD)</div>
+          <div class="fs-3 fw-bold text-navy-900">{{ "%.2f"|format(metrics.test_metrics.precision * 100) }}%</div>
+        </div>
+      </div>
+      <div class="col-6 col-lg">
+        <div class="medical-card kpi-card p-3 text-center h-100">
+          <div class="small text-muted">Recall (CKD)</div>
+          <div class="fs-3 fw-bold text-navy-900">{{ "%.2f"|format(metrics.test_metrics.recall * 100) }}%</div>
+        </div>
+      </div>
+      <div class="col-6 col-lg">
+        <div class="medical-card kpi-card p-3 text-center h-100">
+          <div class="small text-muted">F1-Score (CKD)</div>
+          <div class="fs-3 fw-bold" style="color: #0d9488;">{{ "%.2f"|format(metrics.test_metrics.f1_score * 100) }}%</div>
+        </div>
+      </div>
+      <div class="col-12 col-lg">
+        <div class="medical-card kpi-card p-3 text-center h-100">
+          <div class="small text-muted">ROC-AUC</div>
+          <div class="fs-3 fw-bold" style="color: #0d9488;">{{ "%.4f"|format(metrics.test_metrics.roc_auc) }}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4 mb-4">
+      <!-- Confusion Matrix -->
+      <div class="col-lg-6">
+        <div class="medical-card p-4 h-100">
+          <h5 class="fw-bold mb-1">Confusion Matrix (Held-Out Test Set)</h5>
+          <p class="small text-muted mb-3">
+            Evaluated on {{ metrics.test_samples }} unseen stratified samples (30 Non-CKD, 50 CKD).
+          </p>
+          {% if has_cm_image %}
+          <div class="text-center mb-3">
+            <img src="{{ url_for('confusion_matrix_image') }}" alt="Confusion Matrix" class="img-fluid rounded border" style="max-height: 340px;">
+          </div>
+          {% endif %}
+          <div class="row g-2 text-center small">
+            <div class="col-6">
+              <div class="cm-cell bg-success-subtle text-success-emphasis">
+                <div class="fw-bold fs-5">{{ metrics.confusion_matrix.tn }}</div>
+                <div>True Negative (Non-CKD)</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="cm-cell bg-warning-subtle text-warning-emphasis">
+                <div class="fw-bold fs-5">{{ metrics.confusion_matrix.fp }}</div>
+                <div>False Positive</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="cm-cell bg-warning-subtle text-warning-emphasis">
+                <div class="fw-bold fs-5">{{ metrics.confusion_matrix.fn }}</div>
+                <div>False Negative</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="cm-cell bg-success-subtle text-success-emphasis">
+                <div class="fw-bold fs-5">{{ metrics.confusion_matrix.tp }}</div>
+                <div>True Positive (CKD)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Classification Report & CV Summary -->
+      <div class="col-lg-6">
+        <div class="medical-card p-4 h-100">
+          <h5 class="fw-bold mb-1">Classification Report</h5>
+          <p class="small text-muted mb-3">Scikit-learn binary classification report on the test split</p>
+          <pre class="bg-light p-3 rounded border small font-monospace mb-4">{{ metrics.classification_report_text }}</pre>
+
+          <h6 class="fw-bold mb-2">5-Fold Stratified Training Cross-Validation</h6>
+          <div class="table-responsive">
+            <table class="table table-sm table-bordered mb-3 small">
+              <tbody>
+                <tr>
+                  <td>CV Accuracy (Mean &plusmn; Std)</td>
+                  <td class="text-end font-monospace">{{ "%.4f"|format(metrics.cv_metrics.accuracy_mean) }} &plusmn; {{ "%.4f"|format(metrics.cv_metrics.accuracy_std) }}</td>
+                </tr>
+                <tr>
+                  <td>CV Precision (Mean &plusmn; Std)</td>
+                  <td class="text-end font-monospace">{{ "%.4f"|format(metrics.cv_metrics.precision_mean) }} &plusmn; {{ "%.4f"|format(metrics.cv_metrics.precision_std) }}</td>
+                </tr>
+                <tr>
+                  <td>CV Recall (Mean &plusmn; Std)</td>
+                  <td class="text-end font-monospace">{{ "%.4f"|format(metrics.cv_metrics.recall_mean) }} &plusmn; {{ "%.4f"|format(metrics.cv_metrics.recall_std) }}</td>
+                </tr>
+                <tr>
+                  <td>CV F1-Score (Mean &plusmn; Std)</td>
+                  <td class="text-end font-monospace">{{ "%.4f"|format(metrics.cv_metrics.f1_mean) }} &plusmn; {{ "%.4f"|format(metrics.cv_metrics.f1_std) }}</td>
+                </tr>
+                <tr>
+                  <td>CV ROC-AUC (Mean &plusmn; Std)</td>
+                  <td class="text-end font-monospace">{{ "%.4f"|format(metrics.cv_metrics.roc_auc_mean) }} &plusmn; {{ "%.4f"|format(metrics.cv_metrics.roc_auc_std) }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="disclaimer-box p-3 small">
+            <strong class="d-block mb-1">Probability Interpretation Notice</strong>
+            {{ metrics.probability_disclaimer }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feature Selection Rationale & CV Comparison -->
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <div class="medical-card p-4 h-100">
+          <h5 class="fw-bold mb-1">Training-Only Feature Selection</h5>
+          <p class="small text-muted mb-3">{{ selected_cfg.selection_rationale }}</p>
+          <div class="chart-container">
+            <canvas id="cvSubsetChart"></canvas>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="medical-card p-4 h-100">
+          <h5 class="fw-bold mb-1">Candidate Feature Ranking (9 Features)</h5>
+          <p class="small text-muted mb-3">Exploratory Random Forest CV importance on training data only</p>
+          <div class="table-responsive">
+            <table class="table table-sm table-hover align-middle table-renal mb-0">
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Feature</th>
+                  <th>Unit</th>
+                  <th class="text-end">CV Importance</th>
+                  <th class="text-center">Selected</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for item in selected_cfg.exploratory_importances %}
+                <tr>
+                  <td>#{{ item.rank }}</td>
+                  <td>
+                    <span class="fw-semibold">{{ item.label }}</span>
+                    <code class="ms-1 small">{{ item.feature }}</code>
+                  </td>
+                  <td class="small text-muted">{{ item.unit }}</td>
+                  <td class="text-end font-monospace">{{ "%.4f"|format(item.mean_cv_importance) }}</td>
+                  <td class="text-center">
+                    {% if item.selected %}
+                    <span class="badge bg-success">Selected</span>
+                    {% else %}
+                    <span class="badge bg-secondary">Excluded</span>
+                    {% endif %}
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,288 @@
+{
+  "dataset_name": "UCI Chronic Kidney Disease (ID 336)",
+  "parser_used": "tolerant_manual_arff_parser",
+  "total_records": 400,
+  "total_attributes": 24,
+  "ckd_records": 250,
+  "notckd_records": 150,
+  "ckd_percentage": 62.5,
+  "notckd_percentage": 37.5,
+  "missing_values_total": 1012,
+  "complete_records": 158,
+  "missing_report": [
+    {
+      "column": "rbc",
+      "label": "RBC",
+      "dtype": "object",
+      "non_missing_count": 248,
+      "missing_count": 152,
+      "missing_pct": 38.0
+    },
+    {
+      "column": "rbcc",
+      "label": "RBCC",
+      "dtype": "float64",
+      "non_missing_count": 269,
+      "missing_count": 131,
+      "missing_pct": 32.75
+    },
+    {
+      "column": "wbcc",
+      "label": "WBCC",
+      "dtype": "float64",
+      "non_missing_count": 294,
+      "missing_count": 106,
+      "missing_pct": 26.5
+    },
+    {
+      "column": "pot",
+      "label": "POT",
+      "dtype": "float64",
+      "non_missing_count": 312,
+      "missing_count": 88,
+      "missing_pct": 22.0
+    },
+    {
+      "column": "sod",
+      "label": "SOD",
+      "dtype": "float64",
+      "non_missing_count": 313,
+      "missing_count": 87,
+      "missing_pct": 21.75
+    },
+    {
+      "column": "pcv",
+      "label": "PCV",
+      "dtype": "float64",
+      "non_missing_count": 329,
+      "missing_count": 71,
+      "missing_pct": 17.75
+    },
+    {
+      "column": "pc",
+      "label": "PC",
+      "dtype": "object",
+      "non_missing_count": 335,
+      "missing_count": 65,
+      "missing_pct": 16.25
+    },
+    {
+      "column": "hemo",
+      "label": "Hemoglobin",
+      "dtype": "float64",
+      "non_missing_count": 348,
+      "missing_count": 52,
+      "missing_pct": 13.0
+    },
+    {
+      "column": "su",
+      "label": "SU",
+      "dtype": "float64",
+      "non_missing_count": 351,
+      "missing_count": 49,
+      "missing_pct": 12.25
+    },
+    {
+      "column": "sg",
+      "label": "SG",
+      "dtype": "float64",
+      "non_missing_count": 353,
+      "missing_count": 47,
+      "missing_pct": 11.75
+    },
+    {
+      "column": "al",
+      "label": "Albumin Category",
+      "dtype": "float64",
+      "non_missing_count": 354,
+      "missing_count": 46,
+      "missing_pct": 11.5
+    },
+    {
+      "column": "bgr",
+      "label": "Blood Glucose Random",
+      "dtype": "float64",
+      "non_missing_count": 356,
+      "missing_count": 44,
+      "missing_pct": 11.0
+    },
+    {
+      "column": "bu",
+      "label": "Blood Urea",
+      "dtype": "float64",
+      "non_missing_count": 381,
+      "missing_count": 19,
+      "missing_pct": 4.75
+    },
+    {
+      "column": "sc",
+      "label": "Serum Creatinine",
+      "dtype": "float64",
+      "non_missing_count": 383,
+      "missing_count": 17,
+      "missing_pct": 4.25
+    },
+    {
+      "column": "bp",
+      "label": "Blood Pressure",
+      "dtype": "float64",
+      "non_missing_count": 388,
+      "missing_count": 12,
+      "missing_pct": 3.0
+    },
+    {
+      "column": "age",
+      "label": "Age",
+      "dtype": "float64",
+      "non_missing_count": 391,
+      "missing_count": 9,
+      "missing_pct": 2.25
+    },
+    {
+      "column": "ba",
+      "label": "BA",
+      "dtype": "object",
+      "non_missing_count": 396,
+      "missing_count": 4,
+      "missing_pct": 1.0
+    },
+    {
+      "column": "pcc",
+      "label": "PCC",
+      "dtype": "object",
+      "non_missing_count": 396,
+      "missing_count": 4,
+      "missing_pct": 1.0
+    },
+    {
+      "column": "cad",
+      "label": "CAD",
+      "dtype": "object",
+      "non_missing_count": 398,
+      "missing_count": 2,
+      "missing_pct": 0.5
+    },
+    {
+      "column": "dm",
+      "label": "Diabetes Mellitus",
+      "dtype": "object",
+      "non_missing_count": 398,
+      "missing_count": 2,
+      "missing_pct": 0.5
+    },
+    {
+      "column": "htn",
+      "label": "Hypertension",
+      "dtype": "object",
+      "non_missing_count": 398,
+      "missing_count": 2,
+      "missing_pct": 0.5
+    },
+    {
+      "column": "ane",
+      "label": "ANE",
+      "dtype": "object",
+      "non_missing_count": 399,
+      "missing_count": 1,
+      "missing_pct": 0.25
+    },
+    {
+      "column": "appet",
+      "label": "APPET",
+      "dtype": "object",
+      "non_missing_count": 399,
+      "missing_count": 1,
+      "missing_pct": 0.25
+    },
+    {
+      "column": "pe",
+      "label": "PE",
+      "dtype": "object",
+      "non_missing_count": 399,
+      "missing_count": 1,
+      "missing_pct": 0.25
+    },
+    {
+      "column": "class",
+      "label": "CLASS",
+      "dtype": "object",
+      "non_missing_count": 400,
+      "missing_count": 0,
+      "missing_pct": 0.0
+    }
+  ],
+  "candidate_features_stats": {
+    "age": {
+      "type": "numeric",
+      "missing_count": 9,
+      "min": 2.0,
+      "median": 55.0,
+      "mean": 51.483,
+      "max": 90.0
+    },
+    "bp": {
+      "type": "numeric",
+      "missing_count": 12,
+      "min": 50.0,
+      "median": 80.0,
+      "mean": 76.469,
+      "max": 180.0
+    },
+    "bu": {
+      "type": "numeric",
+      "missing_count": 19,
+      "min": 1.5,
+      "median": 42.0,
+      "mean": 57.426,
+      "max": 391.0
+    },
+    "sc": {
+      "type": "numeric",
+      "missing_count": 17,
+      "min": 0.4,
+      "median": 1.3,
+      "mean": 3.072,
+      "max": 76.0
+    },
+    "hemo": {
+      "type": "numeric",
+      "missing_count": 52,
+      "min": 3.1,
+      "median": 12.65,
+      "mean": 12.526,
+      "max": 17.8
+    },
+    "bgr": {
+      "type": "numeric",
+      "missing_count": 44,
+      "min": 22.0,
+      "median": 121.0,
+      "mean": 148.037,
+      "max": 490.0
+    },
+    "htn": {
+      "type": "categorical",
+      "missing_count": 2,
+      "counts": {
+        "no": 251,
+        "yes": 147
+      }
+    },
+    "dm": {
+      "type": "categorical",
+      "missing_count": 2,
+      "counts": {
+        "no": 261,
+        "yes": 137
+      }
+    },
+    "al": {
+      "type": "numeric",
+      "missing_count": 46,
+      "min": 0.0,
+      "median": 0.0,
+      "mean": 1.017,
+      "max": 5.0
+    }
+  }
+}

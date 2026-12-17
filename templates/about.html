@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}About Project – {{ app_name }}{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div class="container">
+    <span class="section-eyebrow">Methodology &amp; Academic Scope</span>
+    <h1 class="h2 fw-bold mt-1 mb-0">About RENALAI</h1>
+  </div>
+</section>
+
+<section class="py-4 fade-in-up">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <div class="medical-card p-4 mb-4">
+          <h4 class="fw-bold mb-3">Project Overview</h4>
+          <p class="text-secondary">
+            <strong>RENALAI – Intelligent Kidney Health Prediction</strong> is an academic biomedical
+            machine learning web application designed to demonstrate responsible end-to-end clinical data
+            preprocessing, leak-free feature selection, Random Forest binary classification, and
+            interactive decision-support presentation.
+          </p>
+          <h5 class="fw-bold mt-4 mb-2">Dataset Integrity &amp; Clinical Fidelity</h5>
+          <ul class="text-secondary">
+            <li><strong>Official Source:</strong> UCI Machine Learning Repository — Chronic Kidney Disease Dataset (ID 336, 400 records, 24 attributes + <code>class</code>).</li>
+            <li><strong>Target Labels:</strong> Binary classification strictly between <code>CKD</code> (250 records) and <code>Non-CKD</code> (150 records).</li>
+            <li><strong>No Unverified Fields:</strong> The UCI dataset does not contain eGFR, quantitative urine albumin-to-creatinine ratio (uACR), or CKD stage labels; RENALAI never fabricates these values or predicts CKD stages.</li>
+            <li><strong>Albumin Category (<code>al</code>):</strong> Handled faithfully as an ordinal dipstick albumin category (0–5), never mislabeled as uACR.</li>
+            <li><strong>Missing Value Transparency:</strong> Original raw ARFF is preserved untouched; <code>?</code> and empty tokens are handled explicitly, and preprocessing imputers are fitted solely on training folds.</li>
+          </ul>
+
+          <h5 class="fw-bold mt-4 mb-2">Machine Learning Pipeline</h5>
+          <ul class="text-secondary mb-0">
+            <li><strong>Data Split:</strong> 80/20 Stratified Train-Test Split with fixed <code>random_state=42</code>.</li>
+            <li><strong>Preprocessing:</strong> Median imputation for numeric columns (including ordinal <code>al</code>); most-frequent imputation + One-Hot Encoding for categorical columns (<code>htn</code>, <code>dm</code>).</li>
+            <li><strong>Feature Selection:</strong> 5-fold Stratified CV Random Forest importance on the training set evaluated 9 clinical candidates (<code>age</code>, <code>bp</code>, <code>bu</code>, <code>sc</code>, <code>hemo</code>, <code>bgr</code>, <code>htn</code>, <code>dm</code>, <code>al</code>).</li>
+            <li><strong>Classifier:</strong> Random Forest Classifier (200 trees, <code>class_weight='balanced'</code>) serialized atomically with its preprocessor via Joblib.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="medical-card p-4 mb-4">
+          <h5 class="fw-bold mb-3">Dataset Limitations</h5>
+          <ul class="small text-secondary mb-0">
+            <li class="mb-2">Small sample size (400 records from a single historical cohort) limits external generalizability.</li>
+            <li class="mb-2">Near-perfect accuracy on this benchmark reflects cohort separation and must not be over-claimed as clinical performance across diverse populations.</li>
+            <li class="mb-2">Model probabilities are uncalibrated tree-vote proportions, not validated clinical risk scores.</li>
+            <li>Missing values in historical measurements rely on training-fold statistical imputation.</li>
+          </ul>
+        </div>
+
+        <div class="disclaimer-box p-4">
+          <h6 class="fw-bold mb-2"><i class="bi bi-shield-exclamation me-1"></i>Medical Disclaimer</h6>
+          <p class="small mb-0">{{ medical_disclaimer }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
